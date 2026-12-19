@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Wortschatz</title>
+<meta name="description" content="German–Czech vocabulary practice">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Wortschatz">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Wortschatz</a>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="today">Today</a>
+    <a href="#/lessons/frequency" data-nav="lessons">Lessons</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1" data-loading><p class="muted">Loading words…</p></main>
+<noscript>This app needs JavaScript.</noscript>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script>
+  // If the app never starts (for example a blocked script or a very old browser), say so
+  // instead of showing "Loading words…" for ever. The app removes data-loading as it starts.
+  setTimeout(function () {
+    var main = document.getElementById('main');
+    if (main.hasAttribute('data-loading')) {
+      main.textContent = 'Wortschatz could not start in this browser. Please open it in a current version of Chrome, Edge, Safari or Firefox.';
+    }
+  }, 8000);
+</script>
+</body>
+</html>
